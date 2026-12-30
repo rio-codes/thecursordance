@@ -1,4 +1,4 @@
-# The Cursor Dance (`thecursor.dance`)
+# The Cursor Dance ([thecursor.dance](thecursor.dance))
 
 An intimate dark-forest clearing where two people move cursors together in real time while listening to synchronized music.
 
@@ -18,11 +18,3 @@ An intimate dark-forest clearing where two people move cursors together in real 
 - **SoundCloud** links
 - **Direct audio URLs** (`.mp3`, `.wav`, `.ogg`, `.m4a`, `.flac`)
 - **Uploaded audio files** (up to 25 MB, temporary for the lifetime of the dance, with true Web Audio energy-reactive glow!)
-
-## Checks
-
-```bash
-npm run typecheck
-npm test
-npm run build
-```
