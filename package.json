@@ -1,0 +1,27 @@
+{
+  "name": "the-cursor-dance",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The Cursor Dance (thecursor.dance) — an intimate two-person clearing for dancing cursors and synced music.",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build --workspace=shared && npm run build --workspace=server && npm run build --workspace=client",
+    "start": "npm run start --workspace=server",
+    "typecheck": "npm run typecheck --workspace=shared && npm run typecheck --workspace=server && npm run typecheck --workspace=client",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "import-xcursor": "tsx scripts/import-xcursor.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.6"
+  }
+}
