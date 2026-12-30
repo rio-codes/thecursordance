@@ -207,6 +207,50 @@ export function IconMusic(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function IconGitHub(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      width={15}
+      height={15}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.05-.01-1.91-2.78.62-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2z" />
+    </svg>
+  );
+}
+
+export function IconKoFi(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base(props)}>
+      <path d="M4 7h12v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V7z" />
+      <path d="M16 9h2a2.5 2.5 0 0 1 0 5h-2" />
+      <path
+        d="M10 15.2c-.8-.6-2.4-1.8-2.4-3.1a1.45 1.45 0 0 1 2.4-1.1 1.45 1.45 0 0 1 2.4 1.1c0 1.3-1.6 2.5-2.4 3.1z"
+        fill="currentColor"
+        stroke="none"
+      />
+    </svg>
+  );
+}
+
+export function IconX(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      width={14}
+      height={14}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M18.244 2H21.5l-7.11 8.126L22.75 22h-6.545l-5.125-6.7L5.22 22H1.96l7.605-8.693L1.5 2h6.71l4.632 6.124L18.244 2zm-1.143 18.04h1.804L7.23 3.856H5.294L17.1 20.04z" />
+    </svg>
+  );
+}
+
 export function IconFireflyBrand({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">

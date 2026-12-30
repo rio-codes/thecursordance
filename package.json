@@ -2,6 +2,7 @@
   "name": "the-cursor-dance",
   "private": true,
   "version": "0.1.0",
+  "license": "GPL-3.0",
   "type": "module",
   "description": "The Cursor Dance (thecursor.dance) — an intimate two-person clearing for dancing cursors and synced music.",
   "workspaces": [
@@ -19,9 +20,9 @@
     "import-xcursor": "tsx scripts/import-xcursor.ts"
   },
   "devDependencies": {
-    "@types/node": "^22.13.0",
+    "@types/node": "^26.6.12",
     "tsx": "^4.19.3",
-    "typescript": "^5.7.3",
-    "vitest": "^3.0.6"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }

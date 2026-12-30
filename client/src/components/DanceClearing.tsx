@@ -21,6 +21,7 @@ import { BackgroundPicker } from './BackgroundPicker';
 import { CursorGraphic } from './CursorArtwork';
 import { CursorPicker } from './CursorPicker';
 import { EffectsCanvas, type EffectsCanvasHandle } from './EffectsCanvas';
+import { SiteFooter } from './SiteFooter';
 import {
   IconCheck,
   IconCopy,
@@ -588,6 +589,7 @@ export function DanceClearing({
           <button className="btn-lantern" onClick={onLeave}>
             Return to the forest
           </button>
+          <SiteFooter variant="card" />
         </section>
       </main>
     );
@@ -1035,6 +1037,8 @@ export function DanceClearing({
               </button>
             </div>
           </div>
+
+          <SiteFooter variant="clearing" lightStage={isLightStage} />
         </div>
       </div>
     </main>

@@ -7,6 +7,7 @@ import { BackgroundCanvas } from './BackgroundCanvas';
 import { CursorGraphic, PresetCursorSvg } from './CursorArtwork';
 import { EffectsCanvas, type EffectsCanvasHandle } from './EffectsCanvas';
 import { IconFireflyBrand } from './Icons';
+import { SiteFooter } from './SiteFooter';
 
 interface InvitationViewProps {
   name: string;
@@ -207,7 +208,7 @@ export function InvitationView({
           </p>
         )}
 
-        <div className="domain-foot">thecursor.dance</div>
+        <SiteFooter variant="card" />
       </section>
     </main>
   );
