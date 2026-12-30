@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocket, WebSocketServer } from 'ws';
 import { isValidDanceId, type ClientMessage, type ServerMessage } from '@the-cursor-dance/shared';
-import { DanceManager, type ConnectionSink } from './dances.js';
+import { DanceManager, MAX_DANCERS_PER_INVITATION, type ConnectionSink } from './dances.js';
 import { resolveTrackMetadata } from './mediaMeta.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -62,8 +62,15 @@ fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const uploadedFiles = new Map<string, UploadedFileRecord>();
 
+function logEvent(event: string, fields: Record<string, string | number> = {}): void {
+  const details = Object.entries(fields)
+    .map(([k, v]) => `${k}=${typeof v === 'string' && /[\s"=]/.test(v) ? JSON.stringify(v) : v}`)
+    .join(' ');
+  console.log(`[${new Date().toISOString()}] ${event}${details ? ` ${details}` : ''}`);
+}
+
 const danceManager = new DanceManager({
-  onDanceExpired: (_danceId, files) => {
+  onDanceExpired: (danceId, files) => {
     for (const fileId of files) {
       const record = uploadedFiles.get(fileId);
       if (record) {
@@ -71,6 +78,7 @@ const danceManager = new DanceManager({
         fs.unlink(record.filePath, () => {});
       }
     }
+    logEvent('invitation:expired', { code: danceId, removedFiles: files.length });
   },
 });
 
@@ -272,6 +280,7 @@ const server = http.createServer((req, res) => {
 
   if (req.method === 'POST' && pathname === '/api/invitations') {
     const danceId = danceManager.createInvitation();
+    logEvent('invitation:created', { code: danceId, path: `/d/${danceId}` });
     sendJson(res, 201, {
       danceId,
       path: `/d/${danceId}`,
@@ -346,6 +355,14 @@ wss.on('connection', (socket: WebSocket) => {
       if (joined) {
         boundDanceId = joined.danceId;
         boundDancerId = joined.dancerId;
+        const snapshot = danceManager.getSnapshot(joined.danceId);
+        const dancer = snapshot?.dancers.find((d) => d.id === joined.dancerId);
+        const count = snapshot?.dancers.length ?? 0;
+        logEvent('invitation:joined', {
+          code: joined.danceId,
+          dancers: `${count}/${MAX_DANCERS_PER_INVITATION}`,
+          name: dancer?.name ?? 'Dancer',
+        });
       }
       return;
     }
@@ -368,6 +385,7 @@ wss.on('connection', (socket: WebSocket) => {
   socket.on('close', () => {
     if (boundDanceId && boundDancerId) {
       danceManager.disconnectDancer(boundDanceId, boundDancerId, sink);
+      logEvent('invitation:left', { code: boundDanceId });
     }
   });
 });
