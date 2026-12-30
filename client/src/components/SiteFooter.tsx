@@ -24,32 +24,35 @@ export function SiteFooter({
           href="https://github.com/rio-codes/thecursordance"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="GitHub"
+          title="GitHub"
         >
-          <IconGitHub width={13} height={13} />
-          <span>GitHub</span>
+          <IconGitHub width={15} height={15} />
         </a>
         <a
           className="site-footer-link"
           href="https://ko-fi.com/lyricism__"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Ko-fi"
+          title="Ko-fi"
         >
-          <IconKoFi width={13} height={13} />
-          <span>Ko-fi</span>
+          <IconKoFi width={15} height={15} />
         </a>
         <a
           className="site-footer-link"
           href="https://x.com/lyricism_0"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="X"
+          title="X"
         >
-          <IconX width={12} height={12} />
-          <span>X</span>
+          <IconX width={14} height={14} />
         </a>
       </nav>
       <span className="site-footer-sep" aria-hidden="true">·</span>
       <p className="site-footer-legal">
-        ©{year} Rio S., licensed under{' '}
+        ©{year} Lyri (Rio S.), licensed under{' '}
         <a
           className="site-footer-license"
           href="https://www.gnu.org/licenses/gpl-3.0.html"
