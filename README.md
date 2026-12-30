@@ -2,6 +2,9 @@
 
 An intimate dark-forest clearing where two people move cursors together in real time while listening to synchronized music.
 
+<img width="1575" height="1322" alt="image" src="https://github.com/user-attachments/assets/e3900b2f-775e-4fb0-9766-10bda8054f8f" />
+
+
 ## Controls & shortcuts
 
 - **Click / tap anywhere**: send a gentle ripple
