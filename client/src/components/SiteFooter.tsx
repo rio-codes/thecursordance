@@ -52,7 +52,7 @@ export function SiteFooter({
       </nav>
       <span className="site-footer-sep" aria-hidden="true">·</span>
       <p className="site-footer-legal">
-        ©{year} Lyri (Rio S.), licensed under{' '}
+        ©{year} Grace & Lyri (Rio S.), licensed under{' '}
         <a
           className="site-footer-license"
           href="https://www.gnu.org/licenses/gpl-3.0.html"
