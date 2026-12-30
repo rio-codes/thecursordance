@@ -24,10 +24,12 @@ import { EffectsCanvas, type EffectsCanvasHandle } from './EffectsCanvas';
 import { SiteFooter } from './SiteFooter';
 import {
   IconCheck,
+  IconClose,
   IconCopy,
   IconEye,
   IconEyeOff,
   IconFireflyBrand,
+  IconGraceMark,
   IconHeart,
   IconImage,
   IconList,
@@ -111,6 +113,9 @@ export function DanceClearing({
   const [trackInput, setTrackInput] = useState('');
   const [uploading, setUploading] = useState(false);
   const [scrubPreview, setScrubPreview] = useState<number | null>(null);
+  const [showGraceModal, setShowGraceModal] = useState(false);
+  const showGraceModalRef = useRef(false);
+  showGraceModalRef.current = showGraceModal;
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const effectsRef = useRef<EffectsCanvasHandle | null>(null);
@@ -138,6 +143,13 @@ export function DanceClearing({
   const effectiveBg = localBgOverride ?? background;
   const bgPreset = getBackgroundPreset(effectiveBg.presetId);
   const isLightStage = Boolean(bgPreset.isLight && !effectiveBg.customImageUrl);
+  const showGraceEasterEgg =
+    effectiveBg.presetId === 'vinyl-cabin' &&
+    !effectiveBg.customImageUrl &&
+    myCursor.presetId === 'sparkle' &&
+    !myCursor.customImageUrl &&
+    !myCursor.frames?.length &&
+    myCursor.color.toLowerCase() === '#f7d070';
 
   const showNotice = useCallback((message: string) => {
     setNotice(message);
@@ -435,6 +447,10 @@ export function DanceClearing({
       if (e.key === 'h' || e.key === 'H') {
         setZenMode((z) => !z);
       } else if (e.key === 'Escape') {
+        if (showGraceModalRef.current) {
+          setShowGraceModal(false);
+          return;
+        }
         setActiveDrawer('none');
         setShowAddTrack(false);
         setShowQueue(false);
@@ -1040,7 +1056,45 @@ export function DanceClearing({
 
           <SiteFooter variant="clearing" lightStage={isLightStage} />
         </div>
+
+        {showGraceEasterEgg && (
+          <button
+            className="grace-easter-egg hud-interactive"
+            onClick={() => setShowGraceModal(true)}
+            aria-label="Open secret keepsake"
+          >
+            <IconGraceMark size={30} />
+          </button>
+        )}
       </div>
+
+      {showGraceModal && (
+        <div
+          className="grace-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Secret keepsake"
+          onClick={() => setShowGraceModal(false)}
+        >
+          <div
+            className="grace-modal-frame glass-panel"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="icon-btn grace-modal-close"
+              onClick={() => setShowGraceModal(false)}
+              aria-label="Close"
+            >
+              <IconClose width={16} height={16} />
+            </button>
+            <img
+              src="/easter-egg/grace.jpeg"
+              alt="A glowing golden figure seated by a lantern in a cozy greenhouse library"
+              className="grace-modal-img"
+            />
+          </div>
+        </div>
+      )}
     </main>
   );
 }

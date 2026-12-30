@@ -1006,6 +1006,94 @@ button {
   opacity: 1;
 }
 
+/* Secret Easter Egg */
+@keyframes grace-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes grace-pop-in {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.grace-easter-egg {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 208, 112, 0.2);
+  background: rgba(18, 13, 10, 0.48);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  opacity: 0.62;
+  cursor: pointer;
+  z-index: 22;
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.grace-easter-egg:hover {
+  opacity: 1;
+  transform: scale(1.1);
+  border-color: rgba(247, 208, 112, 0.62);
+  box-shadow: 0 0 22px rgba(247, 208, 112, 0.4);
+}
+
+.grace-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 10, 9, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  animation: grace-fade-in 0.22s ease;
+}
+
+.grace-modal-frame {
+  position: relative;
+  padding: 10px;
+  border-radius: 22px;
+  max-width: min(92vw, 960px);
+  max-height: 88vh;
+  cursor: default;
+  animation: grace-pop-in 0.26s ease;
+}
+
+.grace-modal-img {
+  display: block;
+  max-width: min(88vw, 940px);
+  max-height: calc(88vh - 20px);
+  width: auto;
+  height: auto;
+  border-radius: 14px;
+  object-fit: contain;
+}
+
+.grace-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(14, 18, 15, 0.72);
+  border: 1px solid rgba(247, 208, 112, 0.35);
+  color: var(--firefly-core);
+  backdrop-filter: blur(8px);
+}
+
+.grace-modal-close:hover {
+  background: rgba(247, 208, 112, 0.24);
+}
+
 @media (max-width: 640px) {
   .hud-top {
     top: 10px;
@@ -1023,6 +1111,10 @@ button {
     left: 10px;
     bottom: 112px;
     flex-direction: row;
+  }
+  .grace-easter-egg {
+    left: 10px;
+    bottom: 158px;
   }
   .drawer-panel {
     top: auto;

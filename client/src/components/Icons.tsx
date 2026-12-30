@@ -272,3 +272,33 @@ export function IconFireflyBrand({ size = 28 }: { size?: number }) {
     </svg>
   );
 }
+
+export function IconGraceMark({ size = 28 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="grace-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#fff4cf" stopOpacity="0.9" />
+          <stop offset="45%" stopColor="#f7d070" stopOpacity="0.32" />
+          <stop offset="100%" stopColor="#f7d070" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="18" cy="18" r="16" fill="url(#grace-halo)" />
+      <circle
+        cx="18"
+        cy="18"
+        r="10.5"
+        stroke="rgba(247, 208, 112, 0.55)"
+        strokeWidth="1"
+        strokeDasharray="2 2.4"
+      />
+      <path
+        d="M18 9.2 L19.8 16.2 L26.8 18 L19.8 19.8 L18 26.8 L16.2 19.8 L9.2 18 L16.2 16.2 Z"
+        fill="#f7d070"
+      />
+      <circle cx="18" cy="18" r="2" fill="#fff9e3" />
+      <circle cx="24.2" cy="11.8" r="1" fill="#fff3c7" fillOpacity="0.85" />
+      <circle cx="11.6" cy="23.8" r="0.9" fill="#ffe9a8" fillOpacity="0.7" />
+    </svg>
+  );
+}
